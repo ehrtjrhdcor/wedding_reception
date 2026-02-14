@@ -1229,7 +1229,7 @@ function initCalendar() {
     // ⭐ 결혼식 날짜 설정 (여기를 변경하세요!)
     const year = 2026;  // 결혼식 년도
     const month = 2; // 결혼식 월 (0=1월, 1=2월, 2=3월, 3=4월, ..., 11=12월)
-    const weddingDay = 22;  // 결혼식 일
+    const weddingDay = 15;  // 결혼식 일
 
     // 해당 월의 첫 번째 날짜
     const firstDay = new Date(year, month, 1);
@@ -1283,7 +1283,7 @@ function initCountdown() {
     if (!countdownDays || !countdownHours || !countdownMinutes || !countdownSeconds) return;
 
     // ⭐ 결혼식 날짜와 시간 설정 (여기를 변경하세요!)
-    const weddingDate = new Date('2026-03-22T15:40:00');
+    const weddingDate = new Date('2026-03-15T10:00:00');
 
     function updateCountdown() {
         const now = new Date();
@@ -1413,7 +1413,7 @@ function shareKakao() {
         content: {
             // ⭐ 공유 메시지 내용 변경
             title: '김태진 ♡ 강소현 결혼식에 초대합니다.',
-            description: '2026년 3월 22일 일요일 오후 3시 40분 \n제주 선흘재',
+            description: '2026년 3월 15일 일요일 오전 10시 \n제주 선흘재',
             imageUrl: 'https://ehrtjrhdcor.github.io/weddingKTJ/images/IMG_8687_INV.jpg',  // ⭐ 썸네일 이미지 URL
             link: {
                 mobileWebUrl: 'https://ehrtjrhdcor.github.io/weddingKTJ/',  // ⭐ 청첩장 URL
