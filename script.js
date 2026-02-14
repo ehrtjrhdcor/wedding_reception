@@ -31,7 +31,7 @@ const galleryImages = [
 ];
 
 // 페이지 로드 시 초기화
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     window.scrollTo(0, 0);
     initBackgroundMusic();
     initTouchPrompt();
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 비밀번호 입력창 Enter 키 이벤트
     const passwordInput = document.getElementById('passwordInput');
     if (passwordInput) {
-        passwordInput.addEventListener('keypress', function(e) {
+        passwordInput.addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
                 confirmPassword();
             }
@@ -131,7 +131,7 @@ function toggleSound() {
     if (music.paused || music.muted) {
         // 음악 재생
         music.muted = false;
-        music.play().catch(function(error) {
+        music.play().catch(function (error) {
             console.log('음악 재생 실패:', error);
         });
         isMusicPlaying = true;
@@ -378,7 +378,7 @@ function preventImageZoom(modal) {
     let lastTouchEnd = 0;
 
     // 더블탭 줌 방지
-    modal.addEventListener('touchend', function(event) {
+    modal.addEventListener('touchend', function (event) {
         const now = Date.now();
         if (now - lastTouchEnd <= 300) {
             event.preventDefault();
@@ -387,7 +387,7 @@ function preventImageZoom(modal) {
     }, false);
 
     // 핀치 줌 방지
-    modal.addEventListener('touchmove', function(event) {
+    modal.addEventListener('touchmove', function (event) {
         if (event.touches.length > 1) {
             event.preventDefault();
         }
@@ -396,21 +396,21 @@ function preventImageZoom(modal) {
     // 이미지 드래그 방지
     const modalImg = document.getElementById('modalImage');
     if (modalImg) {
-        modalImg.addEventListener('touchstart', function(event) {
+        modalImg.addEventListener('touchstart', function (event) {
             if (event.touches.length > 1) {
                 event.preventDefault();
             }
         }, { passive: false });
 
-        modalImg.addEventListener('gesturestart', function(event) {
+        modalImg.addEventListener('gesturestart', function (event) {
             event.preventDefault();
         });
 
-        modalImg.addEventListener('gesturechange', function(event) {
+        modalImg.addEventListener('gesturechange', function (event) {
             event.preventDefault();
         });
 
-        modalImg.addEventListener('gestureend', function(event) {
+        modalImg.addEventListener('gestureend', function (event) {
             event.preventDefault();
         });
     }
@@ -419,39 +419,39 @@ function preventImageZoom(modal) {
 // 이미지 캡처 방지 함수
 function preventImageCapture(modal, modalImg) {
     // 우클릭 방지
-    modal.addEventListener('contextmenu', function(event) {
+    modal.addEventListener('contextmenu', function (event) {
         event.preventDefault();
         return false;
     }, false);
 
     // 이미지 우클릭 방지
     if (modalImg) {
-        modalImg.addEventListener('contextmenu', function(event) {
+        modalImg.addEventListener('contextmenu', function (event) {
             event.preventDefault();
             return false;
         }, false);
 
         // 이미지 드래그 방지
-        modalImg.addEventListener('dragstart', function(event) {
+        modalImg.addEventListener('dragstart', function (event) {
             event.preventDefault();
             return false;
         }, false);
 
         // 이미지 선택 방지
-        modalImg.addEventListener('selectstart', function(event) {
+        modalImg.addEventListener('selectstart', function (event) {
             event.preventDefault();
             return false;
         }, false);
 
         // 이미지 복사 방지
-        modalImg.addEventListener('copy', function(event) {
+        modalImg.addEventListener('copy', function (event) {
             event.preventDefault();
             return false;
         }, false);
     }
 
     // 키보드 단축키 방지 (F12, Ctrl+S, Ctrl+P 등)
-    modal.addEventListener('keydown', function(event) {
+    modal.addEventListener('keydown', function (event) {
         // F12 (개발자 도구)
         if (event.key === 'F12') {
             event.preventDefault();
@@ -490,7 +490,7 @@ function preventImageCapture(modal, modalImg) {
     }, false);
 
     // 탭 전환 감지 (다른 앱으로 전환 시 모달 닫기 및 이미지 숨기기)
-    const handleVisibilityChange = function() {
+    const handleVisibilityChange = function () {
         if (document.hidden) {
             // 즉시 이미지를 숨기거나 블러 처리
             if (modalImg) {
@@ -498,7 +498,7 @@ function preventImageCapture(modal, modalImg) {
                 modalImg.style.filter = 'blur(20px)';
             }
             // 짧은 지연 후 모달 닫기
-            setTimeout(function() {
+            setTimeout(function () {
                 closeModal();
             }, 100);
         } else {
@@ -512,19 +512,19 @@ function preventImageCapture(modal, modalImg) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // 창 포커스 잃음 감지 (모바일에서 앱 전환 시)
-    const handleBlur = function() {
+    const handleBlur = function () {
         if (modalImg) {
             modalImg.style.opacity = '0';
             modalImg.style.filter = 'blur(20px)';
         }
-        setTimeout(function() {
+        setTimeout(function () {
             closeModal();
         }, 100);
     };
     window.addEventListener('blur', handleBlur);
 
     // 페이지 언로드 시 이미지 숨기기
-    const handleBeforeUnload = function() {
+    const handleBeforeUnload = function () {
         if (modalImg) {
             modalImg.style.opacity = '0';
             modalImg.style.filter = 'blur(20px)';
@@ -533,7 +533,7 @@ function preventImageCapture(modal, modalImg) {
     window.addEventListener('beforeunload', handleBeforeUnload);
 
     // 페이지 숨김 감지 (iOS Safari 등)
-    const handlePageHide = function() {
+    const handlePageHide = function () {
         if (modalImg) {
             modalImg.style.opacity = '0';
             modalImg.style.filter = 'blur(20px)';
@@ -543,9 +543,9 @@ function preventImageCapture(modal, modalImg) {
     window.addEventListener('pagehide', handlePageHide);
 
     // 개발자 도구 감지 시도 (간단한 방법)
-    let devtools = {open: false, orientation: null};
+    let devtools = { open: false, orientation: null };
     const threshold = 160;
-    setInterval(function() {
+    setInterval(function () {
         if (window.outerHeight - window.innerHeight > threshold ||
             window.outerWidth - window.innerWidth > threshold) {
             if (!devtools.open) {
@@ -582,7 +582,7 @@ function changeImage(direction) {
 }
 
 // ESC 키로 모달 닫기
-document.addEventListener('keydown', function(event) {
+document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
         closeModal();
     }
@@ -590,21 +590,21 @@ document.addEventListener('keydown', function(event) {
 
 // 지도 앱 열기
 function openKakaoMap() {
-    const placeName = '라마다서울신도림호텔';
+    const placeName = '선흘재';
     const url = `https://map.kakao.com/link/search/${encodeURIComponent(placeName)}`;
     window.open(url, '_blank');
 }
 
 function openNaverMap() {
-    const placeName = '라마다서울신도림호텔';
-    const address = '서울특별시 구로구 경인로 624';
+    const placeName = '선흘재';
+    const address = '제주특별자치도 제주시 조천읍';
     const url = `https://map.naver.com/v5/search/${encodeURIComponent(placeName)}`;
     window.open(url, '_blank');
 }
 
 function openGoogleMap() {
-    const placeName = '라마다서울신도림호텔';
-    const address = '서울특별시 구로구 경인로 624';
+    const placeName = '선흘재';
+    const address = '제주특별자치도 제주시 조천읍';
 
     // 구글 지도 검색 URL (모바일/PC 모두 작동)
     const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName)}`;
@@ -612,9 +612,9 @@ function openGoogleMap() {
 }
 
 function openTmap() {
-    const placeName = '라마다서울신도림호텔';
-    const latitude = 37.506601;  // 위도
-    const longitude = 126.885321; // 경도
+    const placeName = '선흘재';
+    const latitude = 33.458200;  // 위도
+    const longitude = 126.710886; // 경도
 
     // Tmap 앱 스킴
     const tmapUrl = `tmap://route?goalname=${encodeURIComponent(placeName)}&goalx=${longitude}&goaly=${latitude}`;
@@ -635,9 +635,9 @@ function openTmap() {
 }
 
 function openKakaoNavi() {
-    const placeName = '라마다서울신도림호텔';
-    const latitude = 37.506601;  // 위도
-    const longitude = 126.885321; // 경도
+    const placeName = '선흘재';
+    const latitude = 33.458200;  // 위도
+    const longitude = 126.710886; // 경도
     // 카카오내비 앱 스킴 (좌표로 목적지 설정)
     const kakaoNaviUrl = `kakaomap://route?ep=${latitude},${longitude}&by=CAR`;
 
@@ -656,7 +656,7 @@ function viewMapImage() {
 
     // 이미지 존재 확인을 위해 시도
     const img = new Image();
-    img.onload = function() {
+    img.onload = function () {
         // 이미지가 존재하면 갤러리 모달 활용
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
@@ -665,7 +665,7 @@ function viewMapImage() {
         modal.style.display = 'block';
         document.body.style.overflow = 'hidden';
     };
-    img.onerror = function() {
+    img.onerror = function () {
         // 이미지가 없으면 토스트 메시지
         showToast('약도 이미지를 준비 중입니다');
     };
@@ -911,25 +911,25 @@ function loadMessages() {
         const messagesToShow = messages.slice(0, displayedMessageCount);
         const hasMore = messages.length > displayedMessageCount;
 
-        messageList.innerHTML = messagesToShow.map((msg) => {
-            const date = new Date(msg.date);
-            const dateStr = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
-            const messageContent = escapeHtml(msg.message);
-            const name = escapeHtml(msg.name);
+        // messageList.innerHTML = messagesToShow.map((msg) => {
+        //     const date = new Date(msg.date);
+        //     const dateStr = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+        //     const messageContent = escapeHtml(msg.message);
+        //     const name = escapeHtml(msg.name);
 
-            return `
-                <div class="message-item">
-                    <div class="message-top">
-                        <span class="message-name">${name}</span>
-                        <div class="message-buttons">
-                            <span class="message-edit" onclick="editMessage('${msg.id}')">✎</span>
-                            <span class="message-close" onclick="deleteMessage('${msg.id}')">×</span>
-                        </div>
-                    </div>
-                    <div class="message-content">${messageContent}</div>
-                </div>
-            `;
-        }).join('');
+        //     return `
+        //         <div class="message-item">
+        //             <div class="message-top">
+        //                 <span class="message-name">${name}</span>
+        //                 <div class="message-buttons">
+        //                     <span class="message-edit" onclick="editMessage('${msg.id}')">✎</span>
+        //                     <span class="message-close" onclick="deleteMessage('${msg.id}')">×</span>
+        //                 </div>
+        //             </div>
+        //             <div class="message-content">${messageContent}</div>
+        //         </div>
+        //     `;
+        // }).join('');
 
         // 더보기/접기 버튼 표시/숨김
         if (moreContainer) {
@@ -1340,9 +1340,9 @@ function initNaverMap() {
         return;
     }
 
-    // ⭐ 예식장 좌표 설정 (라마다서울신도림호텔)
+    // ⭐ 예식장 좌표 설정 (선흘재)
     // 좌표 찾는 법: 네이버 지도에서 예식장 검색 → 주�표 복사
-    const weddingLocation = new naver.maps.LatLng(37.506601, 126.885321);  // 라마다서울신도림호텔
+    const weddingLocation = new naver.maps.LatLng(33.458200, 126.710886);  // 예식장 위치
 
     // 지도 옵션
     const mapOptions = {
@@ -1361,15 +1361,14 @@ function initNaverMap() {
     const marker = new naver.maps.Marker({
         position: weddingLocation,
         map: map,
-        title: '신도림 라마다 호텔 하늘정원홀'
+        title: '선흘재'
     });
 
     // 정보창 내용
     const contentString = [
         '<div style="padding:10px;min-width:200px;line-height:1.5;">',
-        '   <h4 style="margin:0 0 10px 0;font-size:16px;font-weight:bold;">신도림 라마다 호텔 하늘정원홀</h4>',
-        '   <p style="margin:0;font-size:13px;color:#666;">서울특별시 구로구 경인로 624 (구로동)</p>',
-        '   <p style="margin:5px 0 0 0;font-size:13px;color:#666;">Tel. 02-2109-5000</p>',
+        '   <h4 style="margin:0 0 10px 0;font-size:16px;font-weight:bold;">선흘재</h4>',
+        '   <p style="margin:0;font-size:13px;color:#666;">제주특별자치도 제주시 조천읍</p>',
         '</div>'
     ].join('');
 
@@ -1379,7 +1378,7 @@ function initNaverMap() {
     });
 
     // 마커 클릭 시 정보창 표시
-    naver.maps.Event.addListener(marker, 'click', function() {
+    naver.maps.Event.addListener(marker, 'click', function () {
         if (infowindow.getMap()) {
             infowindow.close();
         } else {
@@ -1414,7 +1413,7 @@ function shareKakao() {
         content: {
             // ⭐ 공유 메시지 내용 변경
             title: '김태진 ♡ 강소현 결혼식에 초대합니다.',
-            description: '2026년 3월 22일 일요일 오후 3시 40분 \n서울 라마다 신도림 호텔 하늘정원홀',
+            description: '2026년 3월 22일 일요일 오후 3시 40분 \n제주 선흘재',
             imageUrl: 'https://ehrtjrhdcor.github.io/weddingKTJ/images/IMG_8687_INV.jpg',  // ⭐ 썸네일 이미지 URL
             link: {
                 mobileWebUrl: 'https://ehrtjrhdcor.github.io/weddingKTJ/',  // ⭐ 청첩장 URL
